@@ -1,0 +1,24 @@
+partdown 3
+part "Ledge felt" {
+  material "Felt" (density: 200 kg/m3)
+  color "#5f7f73"
+  made by cut
+
+  param felt = 1.2 mm in 0.5..3 mm "Felt thickness"
+  param feet = 3.5 mm in 1..6 mm "Height allowed for the rubber feet"
+  param plate = 2.4 mm in 1.6..4 mm "Divider thickness"
+  param rim = 10 mm in 8..14 mm "Case bottom to rim"
+  param high_rim = 3.4 mm in 0..6 mm "Extra rim height by the screen"
+  param lap = 1.5 mm in 0.8..1.8 mm "Ledge under the rim"
+
+  // The outer edge of the keyboard case, traced from its maker's 3D file.
+  let edge = [[-54.4 mm, -48.85 mm], [-38.81 mm, -40.07 mm], [1.14 mm, -34.08 mm], [11.43 mm, -19.95 mm], [69.16 mm, -19.95 mm], [69.16 mm, 41.68 mm], [31.16 mm, 41.68 mm], [31.16 mm, 46.46 mm], [12.16 mm, 46.46 mm], [12.16 mm, 48.83 mm], [-11.48 mm, 48.83 mm], [-11.48 mm, 46.46 mm], [-30.48 mm, 46.46 mm], [-30.48 mm, 44.09 mm], [-49.49 mm, 44.09 mm], [-49.49 mm, 41.79 mm], [-69.15 mm, 41.79 mm], [-69.15 mm, -23.18 mm]]
+  // Where the rim beside the screen stands higher than the rest.
+  let high_zone = [[-79.15 mm, -40.53 mm], [-59.15 mm, -28.8 mm], [-59.15 mm, 37.4 mm], [-46.15 mm, 37.4 mm], [-46.15 mm, 51.4 mm], [-79.15 mm, 51.4 mm]]
+
+  let top = plate / 2 + felt + feet + rim
+  // A thin strip that the keyboard rim rests on.
+  sketch low_plan on xy(top) { low = offset(polygon(edge), felt) - offset(polygon(edge), -lap) - polygon(high_zone) }
+  low = extrude(low_plan, felt)
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Test ring" {
+  material "PETG"
+  color "#d8d2c4"
+  made by print(walls: 2, infill: 15)
+
+  use shell = part("shell.part")
+  let ledge = shell.plate / 2 + shell.felt + shell.feet + shell.rim + shell.felt
+
+  // A thin slice of the real shell, so it fits just as the case will.
+  slice = import("shell.part")
+  low_side = cut(below: xy(ledge - 4 mm))
+  high_side = cut(above: xy(ledge + shell.high_rim + 1.2 mm))
+  // The same edge with its small steps smoothed into a shallow arch.
+  let hull = [[-54.4 mm, -48.85 mm], [-38.81 mm, -40.07 mm], [1.14 mm, -34.08 mm], [11.43 mm, -19.95 mm], [69.16 mm, -19.95 mm], [69.16 mm, 41.68 mm], [31.16 mm, 46.46 mm], [12.16 mm, 48.83 mm], [-11.48 mm, 48.83 mm], [-30.48 mm, 46.46 mm], [-49.49 mm, 44.09 mm], [-69.15 mm, 41.79 mm], [-69.15 mm, -23.18 mm]]
+  // Trimmed to a slim band to save plastic.
+  sketch band_plan on xy(ledge - 5 mm) { band = round(offset(polygon(hull), shell.felt + shell.side_gap + 1.6 mm), 4 mm) }
+  band = cut(band_plan, outside: true)
+
+  frame print_bed = place(origin: [0, 0, ledge + shell.high_rim + 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, ledge + shell.high_rim + 1.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}
